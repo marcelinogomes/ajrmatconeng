@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "product": {
+      "title": "Product",
+      "description": "A construction material product sold in the store",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "oldPrice": { "type": "number" },
+        "unit": { "type": "string" },
+        "image": { "type": "string" },
+        "brand": { "type": "string" },
+        "rating": { "type": "number" },
+        "description": { "type": "string" },
+        "id": { "type": "string" }
+      },
+      "required": ["name", "category", "price", "unit", "image", "brand"]
+    },
+    "admin": {
+      "title": "Admin",
+      "description": "User with administrative privileges",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "product",
+      "description": "Collection of all products in the store"
+    },
+    "/admins/{adminId}": {
+      "schema": "admin",
+      "description": "Collection of administrator UIDs"
+    }
+  }
+}
